@@ -9,8 +9,8 @@
     chainId: "onyx-1",
     realm: "gno.land/r/g1lue5dczsqpv4gw4quhr7klzwxnju88fv9u582l/hearth_harmonist",
     rpcs: [
-      "https://rpc.onyx.testnets.gno.land:443",
       "https://rpc.latest.testnets.gno.land:443",
+      "https://rpc.onyx.testnets.gno.land:443",
     ],
     web: "https://onyx.testnets.gno.land/r/g1lue5dczsqpv4gw4quhr7klzwxnju88fv9u582l/hearth_harmonist",
   };
