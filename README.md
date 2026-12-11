@@ -15,8 +15,9 @@ arrangement. The optimal one, under rules you can read in the source.
 | Realm | `gno.land/r/g1lue5dczsqpv4gw4quhr7klzwxnju88fv9u582l/hearth_harmonist` |
 | Chain | Onyx testnet (`onyx-1`) |
 | Realm page | https://onyx.testnets.gno.land/r/g1lue5dczsqpv4gw4quhr7klzwxnju88fv9u582l/hearth_harmonist |
-| Web player | _GitHub Pages URL — see SUBMISSION.md checklist_ |
-| Demo video | _see SUBMISSION.md checklist_ |
+| Web player | https://jarkivan.github.io/hearth-harmonist/ |
+| Deploy tx | `gU8DQqwDd5aPu2crCz+Cp+DK/OHOFPqWTwZHqk1Ope4=` (height 1784091) |
+| Seed txs | #1 `mnPaQO2IUgjrBGNArE+efWKPqpz3dACAQYKoWyNX9Zo=` · #2 `ml8OFIvOdQ/8LyLdZflh06L/6cE9rf001C7ycJZSgfM=` · #3 `fss+4W38RZ4sM0Rt2S4xOkF8dj5Icm39G7T4vaaWCLo=` · #4 `M1hrKiE3XAQz4S2IBsVR24W1iL5vt/2jmKa1YUSNMh0=` |
 
 ## What you hear
 
