@@ -1,0 +1,55 @@
+:root{--bg:#171008;--panel:#241708;--panel2:#2e1e0c;--ink:#f3e5cf;--muted:#c2a67f;
+--amber:#e8a13a;--ember:#c9541e;--line:#4a3317;--good:#8fc16a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 50% -80px,#4a2608 0%,var(--bg) 62%);
+color:var(--ink);font:16px/1.55 Georgia,'Times New Roman',serif}
+header,main,footer{max-width:1040px;margin:auto;padding:0 20px}
+header{text-align:center;padding-top:56px}
+.flame{width:26px;height:38px;margin:auto;background:radial-gradient(circle at 50% 78%,#ffd98a 0 18%,var(--amber) 42%,var(--ember) 72%,transparent 74%);
+border-radius:50% 50% 50% 50%/62% 62% 38% 38%;filter:blur(.4px)}
+.kicker{letter-spacing:.22em;font-size:11px;color:var(--amber);font-family:ui-monospace,monospace}
+h1{font-size:clamp(40px,7vw,68px);margin:.1em 0;font-weight:500;letter-spacing:.01em}
+h2{font-size:28px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{color:var(--amber);margin:.2em 0}
+.lede{max-width:720px;margin:auto;color:#e6d3b3;font-size:18px}
+.status{display:inline-block;margin:22px 0 4px;padding:7px 14px;border:1px solid var(--line);
+border-radius:999px;background:#0006;font-family:ui-monospace,monospace;font-size:13px;color:var(--muted)}
+.status.live{color:var(--good);border-color:#3f5a2c}.status.err{color:#f0a08a;border-color:#6b3222}
+section{margin:44px 0}.muted{color:var(--muted)}.small{font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button{background:linear-gradient(#e8a13a,#c9771e);color:#241300;border:0;border-radius:8px;
+padding:9px 16px;font:600 14px Georgia,serif;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button.ghost{background:transparent;color:var(--amber);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+border-radius:12px;padding:16px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.card:hover,.card.sel{border-color:var(--amber)}
+.card .no{font-family:ui-monospace,monospace;font-size:12px;color:var(--amber)}
+.card .t{font-size:19px;margin:4px 0}.card .p{color:var(--muted);font-size:14px}
+#detail,#preview-out{margin-top:18px}
+.sheet{background:#100a04;border:1px solid var(--line);border-radius:14px;padding:20px}
+.sheet h3{font-size:24px;color:var(--ink)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:6px 0 14px}
+svg{width:100%;height:auto;display:block}
+.bar{height:12px;background:#0008;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ember),var(--amber))}
+.bar.naive i{background:#5a4630}
+.costs{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted)}
+code,pre{font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px}
+pre{background:#0d0803;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.hash{word-break:break-all;color:var(--muted)}.ok{color:var(--good)}
+.form{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+input,select,textarea{background:#100a04;color:var(--ink);border:1px solid var(--line);
+border-radius:8px;padding:9px 11px;font:15px Georgia,serif}
+textarea{width:100%;font-family:ui-monospace,monospace;margin:10px 0 4px}
+.keys{display:flex;gap:6px;flex-wrap:wrap}
+.keys button{padding:8px 10px;background:#2e1e0c;color:var(--ink);border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:12px}
+.keys button:hover{border-color:var(--amber)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.rules div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.rules p{color:var(--muted);font-size:14.5px}
+footer{color:var(--muted);font-size:13px;padding:26px 20px 44px;border-top:1px solid var(--line)}
+a{color:var(--amber)}
+@media(max-width:560px){.lede{font-size:16px}header{padding-top:34px}}
