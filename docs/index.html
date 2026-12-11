@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Harmonist — the realm writes the accompaniment</title>
+<meta name="description" content="Submit a melody to a Gno realm; it computes the provably optimal three-voice accompaniment on-chain by dynamic programming.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="flame" aria-hidden="true"></div>
+  <p class="kicker">A GNO REALM · ONYX TESTNET · NO WALLET NEEDED TO LISTEN</p>
+  <h1>Hearth Harmonist</h1>
+  <p class="lede">Bring a melody. The realm writes the accompaniment — not a server,
+  not a model, and not a guess. It enumerates every legal three-voice voicing of every
+  diatonic chord, prices voice-leading with published rules, and stores the
+  <strong>provably cheapest</strong> arrangement it finds by dynamic programming.</p>
+  <p id="status" class="status">Reading the songbook from the chain…</p>
+</header>
+
+<main>
+  <section aria-labelledby="book-h">
+    <div class="row"><h2 id="book-h">The songbook</h2>
+      <div><button id="reload" class="ghost">↻ Reload from chain</button>
+      <button id="samples" class="ghost" hidden>Show offline samples</button></div></div>
+    <div id="songs" class="cards"></div>
+    <div id="detail"></div>
+  </section>
+
+  <section aria-labelledby="write-h">
+    <h2 id="write-h">Write a tune</h2>
+    <p class="muted">2–8 bars of 4/4, one note per quarter, diatonic to your key.
+    Tap notes or type MIDI numbers (0 = rest). <em>Preview</em> asks the realm itself —
+    a free read-only <code>vm/qeval</code> call — so what you hear is exactly what a
+    transaction would store.</p>
+    <div class="form">
+      <label>Title <input id="f-title" maxlength="48" value="My Tavern Tune"></label>
+      <label>Key <select id="f-tonic"></select></label>
+      <label>Mode <select id="f-mode"><option>major</option><option>minor</option></select></label>
+      <label>Tempo <input id="f-tempo" type="number" min="60" max="180" value="112"></label>
+      <label>Fork of # <input id="f-parent" type="number" min="0" value="0" title="0 = original"></label>
+    </div>
+    <div id="keys" class="keys" aria-label="Diatonic note buttons"></div>
+    <textarea id="f-melody" rows="2" spellcheck="false">72,76,79,76,77,76,74,72,74,79,74,71,72,0,0,0</textarea>
+    <p id="f-msg" class="muted"></p>
+    <div class="row">
+      <div>
+        <button id="preview">▶ Preview from the realm</button>
+        <button id="undo" class="ghost">Undo note</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+      <button id="copy" class="ghost">Copy gnokey command</button>
+    </div>
+    <div id="preview-out"></div>
+    <pre id="cmd"></pre>
+    <p class="muted small">Writes are deliberately honest: this static page holds no keys and
+    does not pretend to sign. Reading and previewing need no wallet at all; to store a song,
+    run the generated <code>gnokey</code> command (or call the same function from Adena /
+    the realm page on gnoweb). Size the gas first with <code>-simulate only</code> — an
+    8-bar harmonization is real computation, roughly 2×10<sup>8</sup> gas in local tests.</p>
+  </section>
+
+  <section aria-labelledby="rules-h">
+    <h2 id="rules-h">The rules the realm obeys</h2>
+    <div class="rules">
+      <div><h3>Legal, always</h3><p>All three chord tones present, bass &lt; tenor &lt; alto,
+      each voice in its register, only diatonic triads. Illegal voicings are never generated,
+      so they can never be chosen.</p></div>
+      <div><h3>Priced, in public</h3><p>Passing tones by metric weight, 2 per semitone a voice
+      travels, extra for leaps, 42 for parallel fifths or octaves, 25 for a diminished triad,
+      cadence pressure at the last bar. Integers only, in the source.</p></div>
+      <div><h3>Optimal, provably</h3><p>Viterbi dynamic programming over bars × voicings.
+      The test suite brute-forces every sequence of a 3-bar tune and checks the DP found the
+      minimum. Each song also stores a naive baseline under the same objective.</p></div>
+      <div><h3>Verifiable here</h3><p>The realm stores a SHA-256 of the canonical score.
+      This page recomputes it in your browser and only shows a tick if the notes it is about
+      to play are the notes the realm hashed.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Realm <a id="realm-link" href="#">…</a> · chain <span id="chain"></span> ·
+  reads via public RPC <code>vm/qeval</code>, no backend, no tracking.</p>
+</footer>
+<script src="rpc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
