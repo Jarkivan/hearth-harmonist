@@ -2,12 +2,12 @@
 
 ## Checklist (fill before submitting)
 
-- [ ] Realm deployed on Onyx; tx hash: `TODO`
-- [ ] Seed songs #1–#4 broadcast; verify `Count()` = 4 and progressions match README
-- [ ] Public repo URL: `TODO` (enable GitHub Pages from `docs/`)
-- [ ] Live player URL: `TODO` — confirm the status pill says **live**, not offline
-- [ ] Demo video URL (≤3 min): `TODO`
-- [ ] Update the table at the top of README.md with player + video URLs
+- [x] Realm deployed on Onyx; tx hash: `gU8DQqwDd5aPu2crCz+Cp+DK/OHOFPqWTwZHqk1Ope4=` (height 1784091, verified live)
+- [x] Seed songs #1–#4 broadcast; `Count()` = 4 verified on public RPC, progressions/costs match README (196/366, 222/324, 310/634, 176/482). Txs: #1 `mnPaQO2IUgjrBGNArE+efWKPqpz3dACAQYKoWyNX9Zo=` (1784106), #2 `ml8OFIvOdQ/8LyLdZflh06L/6cE9rf001C7ycJZSgfM=` (1784108), #3 `fss+4W38RZ4sM0Rt2S4xOkF8dj5Icm39G7T4vaaWCLo=` (1784110), #4 `M1hrKiE3XAQz4S2IBsVR24W1iL5vt/2jmKa1YUSNMh0=` (1784112)
+- [x] Public repo: https://github.com/Jarkivan/hearth-harmonist (Pages from `docs/`)
+- [x] Live player: https://jarkivan.github.io/hearth-harmonist/ (HTTP 200; frontend RPC read verified: 4 songs from rpc.latest.testnets.gno.land)
+- [ ] Demo video URL (≤3 min): `TODO — record/upload using the script below`
+- [x] README table updated with player URL + tx hashes (add video URL after upload)
 - [ ] DoraHacks form submitted before **18 Dec 2026 01:00 UTC**
 
 Realm: `gno.land/r/g1lue5dczsqpv4gw4quhr7klzwxnju88fv9u582l/hearth_harmonist`
@@ -74,7 +74,11 @@ an algorithms person can take apart for an hour.
 **Tech:** Gno realm (pure stdlib: `chain`, `chain/runtime`, `crypto/sha256`),
 Viterbi DP, zero-dependency HTML/CSS/JS, WebAudio, WebCrypto, public JSON-RPC.
 
-**Links:** realm / repo / player / video — from the checklist above.
+**Links:**
+- Realm (live, Onyx): https://onyx.testnets.gno.land/r/g1lue5dczsqpv4gw4quhr7klzwxnju88fv9u582l/hearth_harmonist
+- Repo: https://github.com/Jarkivan/hearth-harmonist
+- Player: https://jarkivan.github.io/hearth-harmonist/
+- Video: TODO (paste after upload)
 
 ---
 
